@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import ApplicationForm from "./components/ApplicationForm";
 
@@ -39,7 +39,42 @@ const initialApplications = [
 
 export default function App() {
 
-    const [applications, setApplications] = useState(initialApplications);
+    const [applications, setApplications] = useState(() => {
+
+        const savedApplication = localStorage.getItem("applications")
+
+        if (savedApplication) {
+            return JSON.parse(savedApplication)
+        }
+
+        return initialApplications;
+
+    })
+    const [statusFilter, setStatusFilter] = useState("all");
+    const [search, setSearch] = useState("");
+
+    useEffect(() => {
+
+        localStorage.setItem("applications", JSON.stringify(applications));
+        
+    }, [applications]);
+
+    const searchQuery = search.toLowerCase();
+
+    const filteredApplications = applications.filter((application) => {
+
+
+        const matchesStatus =
+            statusFilter === "all" || application.status === statusFilter;
+
+        const matchesSearch =
+            application.company.toLowerCase().includes(searchQuery)
+            ||
+            application.position.toLowerCase().includes(searchQuery);
+
+        return matchesStatus && matchesSearch;
+
+    });
 
     function deleteApplication(id) {
 
@@ -61,14 +96,33 @@ export default function App() {
 
             <ApplicationForm onAdd={addApplication} />
 
-            {applications.map((application) => (
-                
-                <ApplicationCard
-                    key={application.id}
-                    application={application}
-                    onDelete={deleteApplication}
-                />
-            ))}
+            <div>
+                <button onClick={() => setStatusFilter("all")}>All</button>
+                <button onClick={() => setStatusFilter("applied")}>Applied</button>
+                <button onClick={() => setStatusFilter("interview")}>Interview</button>
+                <button onClick={() => setStatusFilter("offer")}>Offer</button>
+                <button onClick={() => setStatusFilter("rejected")}>Rejected</button>
+            </div>
+
+            <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by company or position"
+            />
+
+            <p>Current filter: {statusFilter}</p>
+
+            {filteredApplications.length === 0 ? (
+                <p>No applications found</p>
+            ) : (
+                filteredApplications.map((application) => (
+                    <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onDelete={deleteApplication}
+                    />
+                ))
+            )}
 
         </div>
 
