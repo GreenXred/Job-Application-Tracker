@@ -1,4 +1,5 @@
-export default function ApplicationCard({ application }) {
+export default function ApplicationCard({ application, onDelete }) {
+
     return (
 
         <div>
@@ -19,4 +20,5 @@ export default function ApplicationCard({ application }) {
         </div>
 
     );
+
 }
