@@ -2,6 +2,8 @@ import { useState } from "react";
 
 export default function ApplicationForm({ onAdd }) {
 
+    const [errors, setErrors] = useState({});
+
     const [formData, setFormData] = useState({
         company: "",
         position: "",
@@ -26,6 +28,23 @@ export default function ApplicationForm({ onAdd }) {
     function handleSubmit(e) {
 
         e.preventDefault();
+
+        const newErrors = {};
+
+        if (formData.company.trim() === "") {
+            newErrors.company = "Company is required";
+        }
+
+        if (formData.position.trim() === "") {
+            newErrors.position = "Position is required";
+        }
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
+        }
+
+        setErrors({});
 
         const newApplication = {
             id: Date.now(),
@@ -57,12 +76,16 @@ export default function ApplicationForm({ onAdd }) {
                 placeholder="Company"
             />
 
+            {errors.company && <p>{errors.company}</p>}
+
             <input
                 name="position"
                 value={formData.position}
                 onChange={handleChange}
                 placeholder="Position"
             />
+
+            {errors.position && <p>{errors.position}</p>}
 
             <select
                 name="status"
@@ -74,6 +97,34 @@ export default function ApplicationForm({ onAdd }) {
                 <option value="offer">Offer</option>
                 <option value="rejected">Rejected</option>
             </select>
+
+            <input
+                name="salary"
+                value={formData.salary}
+                onChange={handleChange}
+                placeholder="Salary"
+            />
+
+            <input
+                name="location"
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="Location"
+            />
+
+            <input
+                name="link"
+                value={formData.link}
+                onChange={handleChange}
+                placeholder="Vacancy link"
+            />
+
+            <textarea
+                name="notes"
+                value={formData.notes}
+                onChange={handleChange}
+                placeholder="Notes"
+            />
 
             <button type="submit">Add application</button>
 
