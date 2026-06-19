@@ -4,6 +4,7 @@ import ApplicationForm from "./components/ApplicationForm";
 import StatusFilter from "./components/StatusFilter";
 import SearchInput from "./components/SearchInput";
 import ApplicationStats from "./components/ApplicationStats";
+import SortSelect from "./components/SortSelect";
 
 const initialApplications = [
 
@@ -20,7 +21,7 @@ const initialApplications = [
     },
     {
         id: 2,
-        createdAt: "2026-07-18T10:00:00.000Z",
+        createdAt: "2026-06-19T10:00:00.000Z",
         company: "Avito",
         position: "Junior React Developer",
         status: "interview",
@@ -31,7 +32,7 @@ const initialApplications = [
     },
     {
         id: 3,
-        createdAt: "2026-08-18T10:00:00.000Z",
+        createdAt: "2026-06-20T10:00:00.000Z",
         company: "Tinkoff",
         position: "Frontend Engineer",
         status: "rejected",
