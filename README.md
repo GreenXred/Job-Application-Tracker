@@ -103,3 +103,7 @@ npm run build
 ![Job Application Tracker screenshot](public/screenshots/first.png)
 ![Job Application Tracker screenshot](public/screenshots/second.png)
 
+## Live Demo
+
+[View live project](https://job-application-tracker-theta-seven.vercel.app)
+
