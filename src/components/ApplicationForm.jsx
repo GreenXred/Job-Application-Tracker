@@ -48,8 +48,9 @@ export default function ApplicationForm({ onAdd }) {
 
         const newApplication = {
             id: Date.now(),
+            createdAt: new Date().toISOString(),
             ...formData
-        }
+        };
 
         onAdd(newApplication)
 

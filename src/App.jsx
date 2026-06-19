@@ -9,6 +9,7 @@ const initialApplications = [
 
     {
         id: 1,
+        createdAt: "2026-06-18T10:00:00.000Z",
         company: "Yandex",
         position: "Frontend Developer",
         status: "applied",
@@ -19,6 +20,7 @@ const initialApplications = [
     },
     {
         id: 2,
+        createdAt: "2026-07-18T10:00:00.000Z",
         company: "Avito",
         position: "Junior React Developer",
         status: "interview",
@@ -29,6 +31,7 @@ const initialApplications = [
     },
     {
         id: 3,
+        createdAt: "2026-08-18T10:00:00.000Z",
         company: "Tinkoff",
         position: "Frontend Engineer",
         status: "rejected",
@@ -55,6 +58,7 @@ export default function App() {
     })
     const [statusFilter, setStatusFilter] = useState("all");
     const [search, setSearch] = useState("");
+    const [sortBy, setSortBy] = useState("newest");
 
     useEffect(() => {
 
@@ -76,6 +80,24 @@ export default function App() {
             application.position.toLowerCase().includes(searchQuery);
 
         return matchesStatus && matchesSearch;
+
+    });
+
+    const sortedApplications = [...filteredApplications].sort((a, b) => {
+
+        if (sortBy === "newest") {
+            return new Date(b.createdAt) - new Date(a.createdAt);
+        }
+
+        if (sortBy === "oldest") {
+            return new Date(a.createdAt) - new Date(b.createdAt);
+        }
+
+        if (sortBy === "company") {
+            return a.company.localeCompare(b.company);
+        }
+
+        return 0;
 
     });
 
@@ -112,6 +134,8 @@ export default function App() {
 
     }
 
+    const hasRejected = applications.some((application) => application.status === "rejected");
+
     return (
 
         <div>
@@ -120,7 +144,7 @@ export default function App() {
 
             <ApplicationStats applications={applications} />
 
-            <button onClick={clearRejected}>
+            <button onClick={clearRejected} disabled={!hasRejected}>
                 Clear rejected
             </button>
 
@@ -136,10 +160,19 @@ export default function App() {
                 onSearchChange={setSearch}
             />
 
-            {filteredApplications.length === 0 ? (
+            <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+            >
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="company">Company A-Z</option>
+            </select>
+
+            {sortedApplications.length === 0 ? (
                 <p>No applications found</p>
             ) : (
-                filteredApplications.map((application) => (
+                sortedApplications.map((application) => (
                     <ApplicationCard
                         key={application.id}
                         application={application}
