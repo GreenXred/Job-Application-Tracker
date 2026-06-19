@@ -161,14 +161,10 @@ export default function App() {
                 onSearchChange={setSearch}
             />
 
-            <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-            >
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="company">Company A-Z</option>
-            </select>
+            <SortSelect
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+            />
 
             {sortedApplications.length === 0 ? (
                 <p>No applications found</p>
