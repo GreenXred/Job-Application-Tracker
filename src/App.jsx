@@ -104,6 +104,14 @@ export default function App() {
 
     };
 
+    function clearRejected() {
+
+        setApplications(
+            applications.filter((application) => application.status !== "rejected")
+        );
+
+    }
+
     return (
 
         <div>
@@ -111,6 +119,10 @@ export default function App() {
             <h1>Job Application Tracker</h1>
 
             <ApplicationStats applications={applications} />
+
+            <button onClick={clearRejected}>
+                Clear rejected
+            </button>
 
             <ApplicationForm onAdd={addApplication} />
 
