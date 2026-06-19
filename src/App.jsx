@@ -56,7 +56,7 @@ export default function App() {
     useEffect(() => {
 
         localStorage.setItem("applications", JSON.stringify(applications));
-        
+
     }, [applications]);
 
     const searchQuery = search.toLowerCase();
@@ -85,6 +85,19 @@ export default function App() {
     function addApplication(newApplication) {
 
         setApplications([...applications, newApplication])
+
+    };
+
+    function updateApplication(updatedApplication) {
+
+        setApplications(
+            applications.map((application) => {
+                if (application.id === updatedApplication.id) {
+                    return updatedApplication
+                }
+                return application
+            })
+        )
 
     };
 
@@ -120,6 +133,7 @@ export default function App() {
                         key={application.id}
                         application={application}
                         onDelete={deleteApplication}
+                        onUpdate={updateApplication}
                     />
                 ))
             )}
