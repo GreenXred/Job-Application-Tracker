@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ChangeEvent, SyntheticEvent } from "react";
 
 import type { ApplicationStatus, JobApplication } from "../types/application";
+import { APPLICATION_STATUSES } from "../constants/statuses";
 
 type ApplicationFormProps = {
 
@@ -156,10 +157,11 @@ export default function ApplicationForm({ onAdd }: ApplicationFormProps) {
                     onChange={handleChange}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
                 >
-                    <option value="applied">Applied</option>
-                    <option value="interview">Interview</option>
-                    <option value="offer">Offer</option>
-                    <option value="rejected">Rejected</option>
+                    {APPLICATION_STATUSES.map((status) => (
+                        <option key={status.value} value={status.value}>
+                            {status.label}
+                        </option>
+                    ))}
                 </select>
             </div>
 
