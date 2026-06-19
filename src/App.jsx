@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import ApplicationForm from "./components/ApplicationForm";
+import StatusFilter from "./components/StatusFilter";
+import SearchInput from "./components/SearchInput";
 
 const initialApplications = [
 
@@ -109,21 +111,15 @@ export default function App() {
 
             <ApplicationForm onAdd={addApplication} />
 
-            <div>
-                <button onClick={() => setStatusFilter("all")}>All</button>
-                <button onClick={() => setStatusFilter("applied")}>Applied</button>
-                <button onClick={() => setStatusFilter("interview")}>Interview</button>
-                <button onClick={() => setStatusFilter("offer")}>Offer</button>
-                <button onClick={() => setStatusFilter("rejected")}>Rejected</button>
-            </div>
-
-            <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by company or position"
+            <StatusFilter
+                statusFilter={statusFilter}
+                onChangeStatus={setStatusFilter}
             />
 
-            <p>Current filter: {statusFilter}</p>
+            <SearchInput
+                search={search}
+                onSearchChange={setSearch}
+            />
 
             {filteredApplications.length === 0 ? (
                 <p>No applications found</p>
