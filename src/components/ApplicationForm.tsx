@@ -1,10 +1,39 @@
 import { useState } from "react";
+import type { ChangeEvent, SyntheticEvent } from "react";
 
-export default function ApplicationForm({ onAdd }) {
+import type { ApplicationStatus, JobApplication } from "../types/application";
 
-    const [errors, setErrors] = useState({});
+type ApplicationFormProps = {
 
-    const [formData, setFormData] = useState({
+    onAdd: (application: JobApplication) => void;
+
+};
+
+type ApplicationFormData = {
+
+    company: string;
+    position: string;
+    status: ApplicationStatus;
+    salary: string;
+    location: string;
+    link: string;
+    notes: string;
+
+};
+
+type FormErrors = {
+
+    company?: string;
+    position?: string;
+
+};
+
+export default function ApplicationForm({ onAdd }: ApplicationFormProps) {
+
+    const [errors, setErrors] = useState<FormErrors>({});
+
+    const [formData, setFormData] = useState<ApplicationFormData>({
+
         company: "",
         position: "",
         status: "applied",
@@ -12,49 +41,61 @@ export default function ApplicationForm({ onAdd }) {
         location: "",
         link: "",
         notes: ""
+
     });
 
-    function handleChange(e) {
+    function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
 
         const { name, value } = e.target;
 
         setFormData({
+
             ...formData,
             [name]: value
-        })
 
-    };
+        });
 
-    function handleSubmit(e) {
+    }
+
+    function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
 
         e.preventDefault();
 
-        const newErrors = {};
+        const newErrors: FormErrors = {};
 
         if (formData.company.trim() === "") {
+
             newErrors.company = "Company is required";
+
         }
 
         if (formData.position.trim() === "") {
+
             newErrors.position = "Position is required";
+
         }
 
         if (Object.keys(newErrors).length > 0) {
+
             setErrors(newErrors);
             return;
+
         }
 
         setErrors({});
 
-        const newApplication = {
+        const newApplication: JobApplication = {
+
             id: Date.now(),
             createdAt: new Date().toISOString(),
             ...formData
+
         };
 
-        onAdd(newApplication)
+        onAdd(newApplication);
 
         setFormData({
+
             company: "",
             position: "",
             status: "applied",
@@ -62,12 +103,13 @@ export default function ApplicationForm({ onAdd }) {
             location: "",
             link: "",
             notes: ""
-        })
 
-    };
+        });
+
+    }
 
     return (
-        
+
         <form
             onSubmit={handleSubmit}
             className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -152,7 +194,7 @@ export default function ApplicationForm({ onAdd }) {
                 value={formData.notes}
                 onChange={handleChange}
                 placeholder="Notes"
-                rows="3"
+                rows={3}
                 className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
             />
 

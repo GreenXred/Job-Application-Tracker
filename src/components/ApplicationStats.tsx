@@ -1,5 +1,13 @@
-export default function ApplicationStats({ applications }) {
-    
+import type { JobApplication } from "../types/application";
+
+type ApplicationStatsProps = {
+
+    applications: JobApplication[];
+
+};
+
+export default function ApplicationStats({ applications }: ApplicationStatsProps) {
+
     const total = applications.length;
 
     const applied = applications.filter((application) => application.status === "applied").length;
@@ -38,7 +46,7 @@ export default function ApplicationStats({ applications }) {
                 <p className="mt-1 text-2xl font-bold text-red-700">{rejected}</p>
             </div>
         </div>
-
+        
     );
 
 }

@@ -1,11 +1,23 @@
 import { useState } from "react";
+import type { ChangeEvent } from "react";
 
-export default function ApplicationCard({ application, onDelete, onUpdate }) {
-    
+import type { JobApplication } from "../types/application";
+import { STATUS_STYLES } from "../constants/statuses";
+
+type ApplicationCardProps = {
+
+    application: JobApplication;
+    onDelete: (id: number) => void;
+    onUpdate: (application: JobApplication) => void;
+
+};
+
+export default function ApplicationCard({ application, onDelete, onUpdate }: ApplicationCardProps) {
+
     const [isEditing, setIsEditing] = useState(false);
-    const [editData, setEditData] = useState(application);
+    const [editData, setEditData] = useState<JobApplication>(application);
 
-    function handleChange(e) {
+    function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
 
         const { name, value } = e.target;
 
@@ -30,14 +42,7 @@ export default function ApplicationCard({ application, onDelete, onUpdate }) {
 
     }
 
-    const statusClass =
-        application.status === "applied"
-            ? "bg-blue-100 text-blue-700"
-            : application.status === "interview"
-                ? "bg-amber-100 text-amber-700"
-                : application.status === "offer"
-                    ? "bg-emerald-100 text-emerald-700"
-                    : "bg-red-100 text-red-700";
+    const statusClass = STATUS_STYLES[application.status];
 
     if (isEditing) {
 
@@ -104,7 +109,7 @@ export default function ApplicationCard({ application, onDelete, onUpdate }) {
                         value={editData.notes}
                         onChange={handleChange}
                         placeholder="Notes"
-                        rows="3"
+                        rows={3}
                         className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
                     />
                 </div>

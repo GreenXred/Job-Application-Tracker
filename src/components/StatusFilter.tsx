@@ -1,14 +1,23 @@
-export default function StatusFilter({ statusFilter, onChangeStatus }) {
+import type { ApplicationStatus } from "../types/application";
+import { APPLICATION_STATUSES } from "../constants/statuses";
 
-    const statuses = [
+type StatusFilterValue = ApplicationStatus | "all";
 
-        { value: "all", label: "All" },
-        { value: "applied", label: "Applied" },
-        { value: "interview", label: "Interview" },
-        { value: "offer", label: "Offer" },
-        { value: "rejected", label: "Rejected" }
+type StatusFilterProps = {
 
-    ];
+    statusFilter: StatusFilterValue;
+    onChangeStatus: (value: StatusFilterValue) => void;
+
+};
+
+const statuses: { value: StatusFilterValue; label: string }[] = [
+
+    { value: "all", label: "All" },
+    ...APPLICATION_STATUSES
+
+];
+
+export default function StatusFilter({ statusFilter, onChangeStatus }: StatusFilterProps) {
 
     return (
 
@@ -33,7 +42,7 @@ export default function StatusFilter({ statusFilter, onChangeStatus }) {
                 );
             })}
         </div>
-
+        
     );
 
 }

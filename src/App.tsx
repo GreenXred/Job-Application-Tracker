@@ -8,22 +8,25 @@ import ApplicationStats from "./components/ApplicationStats";
 import SortSelect from "./components/SortSelect";
 import { initialApplications } from "./data/initialApplications";
 
+import type { JobApplication, ApplicationStatus } from "./types/application";
+
 export default function App() {
 
-    const [applications, setApplications] = useState(() => {
+    const [applications, setApplications] = useState<JobApplication[]>(() => {
 
-        const savedApplication = localStorage.getItem("applications")
+        const savedApplication = localStorage.getItem("applications");
 
         if (savedApplication) {
-            return JSON.parse(savedApplication)
+            return JSON.parse(savedApplication) as JobApplication[];
         }
 
         return initialApplications;
 
-    })
-    const [statusFilter, setStatusFilter] = useState("all");
+    });
+
+    const [statusFilter, setStatusFilter] = useState<ApplicationStatus | "all">("all");
     const [search, setSearch] = useState("");
-    const [sortBy, setSortBy] = useState("newest");
+    const [sortBy, setSortBy] = useState<"newest" | "oldest" | "company">("newest");
 
     useEffect(() => {
 
@@ -51,45 +54,52 @@ export default function App() {
     const sortedApplications = [...filteredApplications].sort((a, b) => {
 
         if (sortBy === "newest") {
-            return new Date(b.createdAt) - new Date(a.createdAt);
+
+            return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+
         }
 
         if (sortBy === "oldest") {
-            return new Date(a.createdAt) - new Date(b.createdAt);
+
+            return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+
         }
 
         if (sortBy === "company") {
+
             return a.company.localeCompare(b.company);
+            
         }
 
         return 0;
 
     });
 
-    function deleteApplication(id) {
+    function deleteApplication(id: number) {
 
-        setApplications(applications.filter((application) => application.id !== id))
+        setApplications(applications.filter((application) => application.id !== id));
 
-    };
+    }
 
-    function addApplication(newApplication) {
+    function addApplication(newApplication: JobApplication) {
 
-        setApplications([...applications, newApplication])
+        setApplications([...applications, newApplication]);
 
-    };
+    }
 
-    function updateApplication(updatedApplication) {
+    function updateApplication(updatedApplication: JobApplication) {
 
         setApplications(
             applications.map((application) => {
                 if (application.id === updatedApplication.id) {
-                    return updatedApplication
+                    return updatedApplication;
                 }
-                return application
-            })
-        )
 
-    };
+                return application;
+            })
+        );
+
+    }
 
     function clearRejected() {
 
@@ -102,7 +112,7 @@ export default function App() {
     const hasRejected = applications.some((application) => application.status === "rejected");
 
     return (
-        
+
         <div className="min-h-screen bg-slate-100 text-slate-900">
             <div className="mx-auto max-w-5xl px-4 py-8">
                 <header className="mb-8">

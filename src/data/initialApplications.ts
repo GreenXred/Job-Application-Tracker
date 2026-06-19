@@ -1,4 +1,6 @@
-export const initialApplications = [
+import type { JobApplication } from "../types/application";
+
+export const initialApplications: JobApplication[] = [
     
     {
         id: 1,
