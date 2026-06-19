@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { ChangeEvent } from "react";
 
 import type { JobApplication } from "../types/application";
-import { STATUS_STYLES } from "../constants/statuses";
+import { APPLICATION_STATUSES, STATUS_STYLES } from "../constants/statuses";
+
 
 type ApplicationCardProps = {
 
@@ -72,10 +73,11 @@ export default function ApplicationCard({ application, onDelete, onUpdate }: App
                         onChange={handleChange}
                         className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
                     >
-                        <option value="applied">Applied</option>
-                        <option value="interview">Interview</option>
-                        <option value="offer">Offer</option>
-                        <option value="rejected">Rejected</option>
+                        {APPLICATION_STATUSES.map((status) => (
+                            <option key={status.value} value={status.value}>
+                                {status.label}
+                            </option>
+                        ))}
                     </select>
 
                     <div className="grid gap-4 md:grid-cols-2">
