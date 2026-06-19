@@ -3,6 +3,7 @@ import ApplicationCard from "./components/ApplicationCard";
 import ApplicationForm from "./components/ApplicationForm";
 import StatusFilter from "./components/StatusFilter";
 import SearchInput from "./components/SearchInput";
+import ApplicationStats from "./components/ApplicationStats";
 
 const initialApplications = [
 
@@ -108,6 +109,8 @@ export default function App() {
         <div>
 
             <h1>Job Application Tracker</h1>
+
+            <ApplicationStats applications={applications} />
 
             <ApplicationForm onAdd={addApplication} />
 
